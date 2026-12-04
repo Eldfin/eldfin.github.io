@@ -68,6 +68,7 @@ footer { border-top: 1px solid #d4d8df; margin: clamp(2.5rem, 5vw, 4rem) 0 0; pa
 .legal { padding: clamp(2.5rem, 6vw, 5rem) 0; max-width: 46rem; }
 .legal h1 { font-size: clamp(2.5rem, 6vw, 4.3rem); margin-bottom: 1.5rem; }
 .legal p { line-height: 1.65; margin: 1rem 0; }
+.legal address { font-style: normal; line-height: 1.65; }
 @media (max-width: 44rem) {
   .cards { grid-template-columns: 1fr; }
   .art { height: clamp(13rem, 48vw, 18rem); }

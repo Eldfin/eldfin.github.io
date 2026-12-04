@@ -1,0 +1,39 @@
+"""Write the public legal notices into the deployment, outside Git history."""
+from html import escape
+import json
+import os
+from pathlib import Path
+import sys
+
+publisher = json.loads(os.environ["ELDFIN_IMPRINT"])
+lines = publisher["address"]
+if len(lines) < 2 or not all(isinstance(line, str) and line.strip() for line in lines):
+    raise ValueError("Incomplete publisher address")
+email = publisher["email"]
+if not isinstance(email, str) or email.count("@") != 1 or any(c.isspace() for c in email):
+    raise ValueError("Invalid contact email")
+address = "<br>".join(escape(line) for line in lines)
+email = escape(email)
+root = Path(sys.argv[1])
+
+for lang, path, title, contact, home in [
+    ("de", "impressum", "Impressum", "Kontakt", "/"),
+    ("en", "en/legal-notice", "Legal notice", "Contact", "/en/"),
+]:
+    directory = root / path
+    directory.mkdir(parents=True, exist_ok=True)
+    other_language = ('<a href="/en/legal-notice/" hreflang="en" lang="en">English</a>' if lang == "de"
+                      else '<a href="/impressum/" hreflang="de" lang="de">Deutsch</a>')
+    (directory / "index.html").write_text(f'''<!doctype html>
+<html lang="{lang}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, noarchive"><meta name="referrer" content="no-referrer">
+<title>{title} · Eldfin</title>
+<link rel="icon" href="/assets/eldfin.png"><link rel="stylesheet" href="/assets/site.css">
+</head><body><div class="wrap">
+<header><a class="brand" href="{home}"><img width="34" height="34" src="/assets/eldfin.png" alt="">Eldfin</a>
+<nav><a href="{home}">Apps</a>{other_language}</nav></header>
+<main class="legal"><h1>{title}</h1><address>{address}</address>
+<p>{contact}<br><a href="mailto:{email}">{email}</a></p></main>
+</div></body></html>
+''', encoding="utf-8")
