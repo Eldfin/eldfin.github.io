@@ -6,21 +6,16 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Assemble public pages
         env:
           ELDFIN_IMPRINT: ${{ secrets.ELDFIN_IMPRINT }}
@@ -28,8 +23,18 @@ jobs:
           mkdir "$RUNNER_TEMP/eldfin"
           cp -R index.html assets datenschutz en "$RUNNER_TEMP/eldfin/"
           python3 .github/render_imprint.py "$RUNNER_TEMP/eldfin"
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ runner.temp }}/eldfin
-      - uses: actions/deploy-pages@v4
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
         id: deployment
