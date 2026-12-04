@@ -1,0 +1,8 @@
+.invitation { max-width: 34rem; margin: 0 auto; padding: 3rem 1.25rem; line-height: 1.6; }
+.invitation h1 { font-size: clamp(2.4rem, 6vw, 3.5rem); margin: .5rem 0 1.25rem; }
+.invitation .brand { color: #b6e7c9; }
+.invitation p { margin: 1rem 0; }
+.invitation .button, .code-card button { display: inline-block; border: 1px solid #47725e; background: #19372b; color: #d3f6df; border-radius: .55rem; padding: .6rem 1rem; text-decoration: none; font: inherit; cursor: pointer; }
+.code-card { margin: 1rem 0; padding: 1.2rem; background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; }
+.code-card code { display: block; font-size: 1.35rem; letter-spacing: .08em; overflow-wrap: anywhere; user-select: text; margin-bottom: .7rem; }
+[hidden] { display: none !important; }

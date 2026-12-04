@@ -21,11 +21,12 @@ jobs:
           ELDFIN_IMPRINT: ${{ secrets.ELDFIN_IMPRINT }}
         run: |
           mkdir "$RUNNER_TEMP/eldfin"
-          cp -R index.html assets datenschutz en "$RUNNER_TEMP/eldfin/"
+          cp -R index.html assets datenschutz en trainingreplay essviora .well-known "$RUNNER_TEMP/eldfin/"
           python3 .github/render_imprint.py "$RUNNER_TEMP/eldfin"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ runner.temp }}/eldfin
+          include-hidden-files: true
   publish:
     needs: build
     runs-on: ubuntu-latest

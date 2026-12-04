@@ -16,6 +16,11 @@ address = "<br>".join(escape(line) for line in lines)
 email = escape(email)
 root = Path(sys.argv[1])
 
+for page in (root / "essviora").rglob("index.html"):
+    text = page.read_text(encoding="utf-8")
+    if "<!-- eldfin-controller -->" in text:
+        page.write_text(text.replace("<!-- eldfin-controller -->", escape(lines[0].split(" · ")[0])), encoding="utf-8")
+
 for lang, path, title, contact, home in [
     ("de", "impressum", "Impressum", "Kontakt", "/"),
     ("en", "en/legal-notice", "Legal notice", "Contact", "/en/"),

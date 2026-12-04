@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "de.essviora.app",
+      "sha256_cert_fingerprints": [
+        "14:A0:F3:81:48:A0:12:06:A7:81:00:3C:89:83:29:DA:93:58:75:55:18:84:42:7C:67:BC:17:F7:D2:2A:06:85"
+      ]
+    }
+  }
+]

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Haushaltseinladung · Essviora</title>
+  <meta name="description" content="Tritt einem gemeinsamen Haushalt in Essviora bei.">
+  <link rel="stylesheet" href="/assets/site.css?v=3">
+  <link rel="stylesheet" href="einladung.css">
+  <script defer src="einladung.js"></script>
+</head>
+<body>
+<main class="invitation">
+  <p class="brand">Essviora</p>
+  <h1>Einladung zum Haushalt</h1>
+  <section id="valid" hidden>
+    <p>Gemeinsam Mahlzeiten planen, einkaufen und Vorräte verwalten.</p>
+    <a id="open-app" class="button">Essviora öffnen</a>
+    <div class="code-card">
+      <p>Dein Einladungscode</p>
+      <code id="invite-code"></code>
+      <button id="copy-code" type="button">Code kopieren</button>
+      <p id="copy-status" role="status" aria-live="polite"></p>
+    </div>
+    <p>Falls sich die App nicht öffnet, kopiere den Code und füge ihn in Essviora unter <strong>Profil – Haushalt – Beitreten</strong> ein.</p>
+    <p><a href="https://play.google.com/store/apps/details?id=de.essviora.app" rel="noreferrer">Essviora bei Google Play öffnen</a></p>
+  </section>
+  <p id="invalid">Dieser Einladungslink ist unvollständig oder ungültig. Bitte lass dir einen neuen Link oder den Einladungscode schicken.</p>
+  <noscript>Bitte aktiviere JavaScript oder gib den Einladungscode aus der Nachricht direkt in der App ein.</noscript>
+</main>
+</body>
+</html>

@@ -83,6 +83,10 @@ footer { border-top: 1px solid var(--line); margin: clamp(2.5rem, 5vw, 4rem) 0 0
 .legal p { line-height: 1.65; margin: 1rem 0; }
 .legal address { font-style: normal; line-height: 1.65; }
 .legal a { color: var(--blue); }
+.legal h2 { font-size: clamp(1.3rem,3vw,1.7rem); margin: 2rem 0 .65rem; letter-spacing: -.025em; }
+.legal li { line-height: 1.65; margin: .55rem 0; }
+.legal nav { flex-wrap: wrap; gap: .55rem 1.2rem; margin-block: 1.25rem; }
+.legal .legal-links { border-top: 1px solid var(--line); padding-top: 1rem; }
 @media (max-width: 44rem) {
   .cards { grid-template-columns: 1fr; }
   .art { height: clamp(13rem, 48vw, 18rem); }
