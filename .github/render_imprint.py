@@ -12,7 +12,13 @@ if len(lines) < 2 or not all(isinstance(line, str) and line.strip() for line in 
 email = publisher["email"]
 if not isinstance(email, str) or email.count("@") != 1 or any(c.isspace() for c in email):
     raise ValueError("Invalid contact email")
-address = "<br>".join(escape(line) for line in lines)
+provider = "impressum-ohne-adresse.de"
+address_lines = [
+    f'c/o <a href="https://{provider}/">{provider}</a>'
+    if line == f"c/o {provider}" else escape(line)
+    for line in lines
+]
+address = "<br>".join(address_lines)
 email = escape(email)
 root = Path(sys.argv[1])
 
