@@ -28,8 +28,9 @@ for lang, path, title, contact, home in [
 <html lang="{lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, noarchive"><meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0b1017">
 <title>{title} · Eldfin</title>
-<link rel="icon" href="/assets/eldfin.png"><link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/eldfin.png"><link rel="stylesheet" href="/assets/site.css?v=2">
 </head><body><div class="wrap">
 <header><a class="brand" href="{home}"><img width="34" height="34" src="/assets/eldfin.png" alt="">Eldfin</a>
 <nav><a href="{home}">Apps</a>{other_language}</nav></header>
