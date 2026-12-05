@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Essviora · Rezeptimport</title>
+<style>body{color-scheme:dark;background:#15221e;color:#eff4ed;font:17px/1.5 system-ui;margin:0}main{max-width:36rem;margin:10vh auto;padding:1.5rem}a,button{display:inline-block;background:#cbe9ac;color:#172818;border:0;border-radius:12px;padding:.8rem 1rem;margin:.25rem;font:inherit;text-decoration:none}pre{white-space:pre-wrap}[hidden]{display:none}</style>
+<main><h1>Essviora</h1><p id="status"></p><a id="open" hidden></a><button id="copy" hidden></button><pre id="preview"></pre></main>
+<script>
+const labels={de:["Rezepte importieren","In Essviora öffnen","Rezepttext kopieren","Dieser Link enthält keinen lesbaren Rezepttext.","Kopiert"],en:["Import recipes","Open in Essviora","Copy recipe text","This link contains no readable recipe text.","Copied"],fr:["Importer des recettes","Ouvrir dans Essviora","Copier les recettes","Ce lien ne contient aucune recette lisible.","Copié"],es:["Importar recetas","Abrir en Essviora","Copiar las recetas","El enlace no contiene recetas legibles.","Copiado"],it:["Importa ricette","Apri in Essviora","Copia le ricette","Il link non contiene ricette leggibili.","Copiato"],pt:["Importar receitas","Abrir no Essviora","Copiar as receitas","Este link não contém receitas legíveis.","Copiado"],pl:["Importuj przepisy","Otwórz w Essviora","Kopiuj przepisy","Link nie zawiera czytelnych przepisów.","Skopiowano"],nl:["Recepten importeren","Openen in Essviora","Recepttekst kopiëren","Deze link bevat geen leesbare recepten.","Gekopieerd"]};
+const lang=navigator.language.split("-")[0], l=labels[lang]||labels.en;document.documentElement.lang=labels[lang]?lang:"en";
+const el=id=>document.getElementById(id);let text="";
+try{if(location.hash.startsWith("#text=")&&location.hash.length<=200000)text=decodeURIComponent(location.hash.slice(6))}catch{}
+if(text.trim() && text.length<=60000 && !text.includes(String.fromCharCode(0))){
+el("status").textContent=l[0];el("open").href="essviora://rezeptimport/"+location.hash;el("open").textContent=l[1];el("open").hidden=false;
+el("copy").textContent=l[2];el("copy").hidden=false;el("copy").onclick=async()=>{try{await navigator.clipboard.writeText(text);el("status").textContent=l[4]}catch{const r=document.createRange();r.selectNodeContents(el("preview"));getSelection().removeAllRanges();getSelection().addRange(r)}};
+el("preview").textContent=text;
+}else el("status").textContent=l[3];
+</script></html>
