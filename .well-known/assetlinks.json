@@ -8,5 +8,25 @@
         "14:A0:F3:81:48:A0:12:06:A7:81:00:3C:89:83:29:DA:93:58:75:55:18:84:42:7C:67:BC:17:F7:D2:2A:06:85"
       ]
     }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "de.eldfin.trainingreplay",
+      "sha256_cert_fingerprints": [
+        "FA:EA:BF:07:FA:86:F4:7A:94:19:24:31:BA:F5:FA:B1:C0:0F:F6:79:10:9A:D4:6A:E9:72:AD:AB:DC:E3:DD:84"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "de.eldfin.trainingreplay.uismoke.v0914",
+      "sha256_cert_fingerprints": [
+        "40:6D:7E:25:27:39:51:F3:56:6E:AB:5C:98:64:04:85:79:AD:2F:5E:D2:83:5D:03:94:D1:22:25:E3:1C:82:5D"
+      ]
+    }
   }
 ]
