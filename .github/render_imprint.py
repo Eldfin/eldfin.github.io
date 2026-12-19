@@ -9,9 +9,7 @@ publisher = json.loads(os.environ["ELDFIN_IMPRINT"])
 lines = publisher["address"]
 if len(lines) < 2 or not all(isinstance(line, str) and line.strip() for line in lines):
     raise ValueError("Incomplete publisher address")
-email = publisher["email"]
-if not isinstance(email, str) or email.count("@") != 1 or any(c.isspace() for c in email):
-    raise ValueError("Invalid contact email")
+email = "eldfin.trainingreplay@gmail.com"
 provider = "impressum-ohne-adresse.de"
 address_lines = [
     f'c/o <a href="https://{provider}/">{provider}</a>'
